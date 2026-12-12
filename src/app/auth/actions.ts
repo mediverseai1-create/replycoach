@@ -1,5 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { originFor } from "@/lib/origin";
 import { z } from "zod";
 import { db } from "@/lib/supabase";
 import { configured, SITE_URL } from "@/lib/env";
@@ -21,7 +23,7 @@ export async function signUp(_: AuthState, f: FormData): Promise<AuthState> {
   if (!configured) return off;
   const p = z.object({ name: z.string().trim().min(1, "Tell us your name.").max(80), email, password }).safeParse(Object.fromEntries(f));
   if (!p.success) return { error: p.error.issues[0].message };
-  const { data, error } = await (await db()).auth.signUp({ email: p.data.email, password: p.data.password, options: { data: { full_name: p.data.name }, emailRedirectTo: `${SITE_URL}/auth/callback` } });
+  const { data, error } = await (await db()).auth.signUp({ email: p.data.email, password: p.data.password, options: { data: { full_name: p.data.name }, emailRedirectTo: `${originFor(SITE_URL, await headers())}/auth/callback` } });
   if (error) return { error: error.message };
   if (data.session) redirect("/app");
   return { message: "Check your email and click the confirmation link." };
@@ -31,7 +33,7 @@ export async function requestReset(_: AuthState, f: FormData): Promise<AuthState
   if (!configured) return off;
   const p = email.safeParse(f.get("email"));
   if (!p.success) return { error: p.error.issues[0].message };
-  await (await db()).auth.resetPasswordForEmail(p.data, { redirectTo: `${SITE_URL}/auth/callback?next=/reset-password` });
+  await (await db()).auth.resetPasswordForEmail(p.data, { redirectTo: `${originFor(SITE_URL, await headers())}/auth/callback?next=/reset-password` });
   return { message: "If that address has an account, a reset link is on its way." };
 }
 
