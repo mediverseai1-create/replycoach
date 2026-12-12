@@ -7,7 +7,7 @@ export class AiError extends Error {}
 export async function gemini<T>(schema: z.ZodType<T>, system: string, input: unknown): Promise<T> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new AiError("AI is not switched on yet. Add GEMINI_API_KEY to the server environment.");
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
   let res: Response;
   try {
     res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {

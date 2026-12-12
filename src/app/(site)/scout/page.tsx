@@ -67,7 +67,7 @@ export default function Scout() {
           <h2 className="h-l">Pricing</h2>
           <p className="lead mt-4">Scout is part of every ReplyCoach plan.</p>
           <div className="grid3 mt-[3em] text-black">
-            {[["Build for free", "$0", "5 leads a month on Basic"], ["Starter", "$27", "50 leads a month, billed yearly"], ["Pro and Team", "$45+", "1,000 leads a month per person"]].map(([t, p, d]) => <div key={t} className="card bg-white"><p className="font-extrabold text-[var(--primary)]">{t}</p><p className="display my-4 text-[5em]">{p}</p><p>{d}</p></div>)}
+            {[["Build for free", "$0", "5 leads a month on Basic"], ["Starter", "$47", "50 leads a month, billed monthly"], ["Pro", "$97", "1,000 leads a month, billed monthly"]].map(([t, p, d]) => <div key={t} className="card bg-white"><p className="font-extrabold text-[var(--primary)]">{t}</p><p className="display my-4 text-[5em]">{p}</p><p>{d}</p></div>)}
           </div>
           <div className="row mt-[2.5em] justify-center"><Link href="/signup" className="btn btn-green">Start building free</Link><Link href="/contact?topic=demo" className="btn btn-ghost">Talk to sales</Link></div>
         </div>

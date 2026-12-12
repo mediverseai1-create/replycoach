@@ -40,7 +40,7 @@ Dark gradient hero; three-step deep dive; scaling band; research (prospect, comp
 Score an email (0-100), fix issues, tone detection, mobile preview, AI first draft from bullets, personalisation from prospect notes, templates, history, coaching dashboard and insights, team seats, agent (upload leads, train, instruct, research + draft), CSV enrichment, billing and limits.
 
 ## Pricing structure
-Basic $0 (5 analyses + 5 personalisations a month) · Starter $27 yearly / $29 monthly · Pro $45 / $49 · Team $89 / $99 per seat.
+Reference: four tiers with a yearly/monthly toggle. ReplyCoach follows your payment links: Basic $0 (5 analyses + 5 personalisations a month) · Starter $47/month · Pro $97/month · Team by enquiry. No yearly option.
 
 ## User journeys
 Visitor → sign up → paste email → score → apply fixes → save → open in mail client. Leader → create team → invite → dashboard. Upgrade → payment link → billing request → admin confirms → plan active.

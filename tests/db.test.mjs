@@ -13,11 +13,12 @@ test("schema, row level security and limits", async () => {
     create schema auth;
     create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb default '{}', email_confirmed_at timestamptz default now());
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('app.uid', true),'')::uuid $$;
-    create role authenticated; grant usage on schema auth, public to authenticated; grant execute on function auth.uid() to authenticated;`);
+    create role anon; create role authenticated; create role service_role;
+    grant usage on schema auth to anon, authenticated; grant execute on function auth.uid() to anon, authenticated;`);
   await db.exec(readFileSync(new URL("../supabase/migrations/0001_init.sql", import.meta.url), "utf8"));
-  await db.exec(`grant select,insert,update,delete on all tables in schema public to authenticated;
-    grant execute on function public.my_plan(), public.consume_usage(text), public.create_team(text), public.accept_invite(uuid), public.my_invites(), public.team_stats(), public.my_org() to authenticated;
-    insert into auth.users (id,email) values ('${A}','a@x.test'), ('${B}','b@x.test');`);
+  // Grants come only from the migrations, as on a project without automatic privileges.
+  await db.exec(readFileSync(new URL("../supabase/migrations/0002_grants.sql", import.meta.url), "utf8"));
+  await db.exec(`insert into auth.users (id,email) values ('${A}','a@x.test'), ('${B}','b@x.test');`);
 
   const as = async (uid) => db.exec(`reset role; select set_config('app.uid','${uid}',false); set role authenticated;`);
   const rows = async (sql) => (await db.query(sql)).rows;
@@ -28,11 +29,17 @@ test("schema, row level security and limits", async () => {
   for (let i = 0; i < 5; i++) assert.equal((await rows("select consume_usage('analysis') ok"))[0].ok, true);
   assert.equal((await rows("select consume_usage('analysis') ok"))[0].ok, false, "free limit enforced");
   await assert.rejects(db.query(`insert into subscriptions (user_id, plan) values ('${A}','pro')`));
-  await db.query(`update subscriptions set plan='pro'`);
+  await assert.rejects(db.query(`update subscriptions set plan='pro'`));
   assert.equal((await rows("select my_plan() p"))[0].p, "basic", "user cannot upgrade themselves");
   await assert.rejects(db.query(`insert into payment_requests (user_id,plan,cycle,status) values ('${A}','pro','yearly','approved')`));
   await db.query("select create_team('Team A')");
   await db.query(`insert into invites (org_id,email) values (my_org(),'b@x.test')`);
+
+  await assert.rejects(db.query(`update profiles set email='spoof@x.test'`), "email is not user-editable");
+  await assert.rejects(db.query(`select effective_plan('${B}')`));
+  await db.exec("reset role; set role anon;");
+  await db.query(`insert into game_scores (name, score) values ('n', 100)`);
+  await assert.rejects(db.query("select * from contact_messages"));
 
   await as(B);
   assert.equal((await rows("select * from emails")).length, 0, "tenant isolation");

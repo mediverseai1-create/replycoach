@@ -11,7 +11,7 @@ npm run build && npm start
 ```
 
 ## Supabase setup
-1. SQL Editor: run `supabase/migrations/0001_init.sql` once on a new project.
+1. SQL Editor: run `supabase/migrations/0001_init.sql` once on a new project, then `0002_grants.sql`.
 2. Authentication → URL configuration: set Site URL to your domain and add `https://YOUR-DOMAIN/auth/callback` (and `http://localhost:3000/auth/callback`) to Redirect URLs.
 3. Authentication → Email: keep "Confirm email" on. Team invites and the payments admin rely on verified addresses.
 4. For real sign-up volume, configure your own SMTP; Supabase's built-in sender is heavily rate limited.
@@ -31,9 +31,9 @@ Server rendering, server actions, route handlers and `proxy.ts` all need the Nod
 
 ## Payments
 Plans are activated by a person, never by a redirect:
-1. The user opens your payment link (`PAYMENT_LINK_*`) from Billing and submits the receipt reference.
+1. The user opens your payment link (`PAYMENT_LINK_STARTER` $47 or `PAYMENT_LINK_PRO` $97, monthly) from Billing and submits the receipt reference.
 2. An address in `ADMIN_EMAILS` opens `/app/admin`, checks the payment with the provider, sets seats and approves.
-3. The plan runs for one month or one year. Renewals need approving again; there is no automatic recurring sync.
+3. The plan runs for one month. Team is sold by enquiry: set `plan = 'team'` and `seats` on the owner's `subscriptions` row in the SQL editor. Renewals need approving again; there is no automatic recurring sync.
 
 ## Known limits
 - No browser extension, inbox sync, Salesforce sync or email sending. Compose links and CSV replace them.

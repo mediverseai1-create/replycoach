@@ -221,7 +221,7 @@ export function PricingSection() {
       <div className="wrap">
         <div className="mb-[3em] grid items-end gap-[2em] min-[992px]:grid-cols-2">
           <h2 className="h-l"><span className="tag">#emailcoach<br />pricing</span></h2>
-          <div><p className="lead">The Email Coach is free to try, with no card needed. Paid plans can be billed monthly or yearly.</p><Link href="/signup" className="btn btn-dark mt-[1.4em]">Start free</Link></div>
+          <div><p className="lead">The Email Coach is free to try, with no card needed. Paid plans are billed monthly.</p><Link href="/signup" className="btn btn-dark mt-[1.4em]">Start free</Link></div>
         </div>
         <div className="mb-[3em] overflow-hidden" aria-hidden>
           <div className="marquee">{[...PLACES, ...PLACES, ...PLACES, ...PLACES].map(([n, c], i) => <span key={i} className="display px-[1.6em] text-[1.6em]" style={{ color: c }}>{n}</span>)}</div>
