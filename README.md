@@ -22,12 +22,14 @@ See `.env.example`. `NEXT_PUBLIC_*` values are fixed at build time: set them bef
 ## Hostinger deployment
 1. Plan: Node.js web apps need a Business (or Unlimited) web hosting plan or a Cloud plan. Check the current list in hPanel before buying.
 2. hPanel → Websites → Add website → Node.js web app → import from GitHub → `mediverseai1-create/replycoach`, branch `main`.
-3. Settings: framework Next.js · Node 22.x (20.9+ works) · install `npm install` · build `npm run build` · start `npm start`.
+3. Settings: framework Next.js · Node 22.x (required: Supabase does not support Node 20) · install `npm install` · build `npm run build` · start `npm start`.
 4. Add the environment variables from `.env.example`, with `NEXT_PUBLIC_SITE_URL=https://YOUR-DOMAIN`, then deploy.
 5. Domain: attach it to the website in hPanel, point DNS at Hostinger (without removing existing MX records), enable SSL and force HTTPS. Then update the Supabase URLs above and redeploy.
 6. Pushes to `main` redeploy automatically.
 
 Server rendering, server actions, route handlers and `proxy.ts` all need the Node server. Do not use static export.
+
+The build uses `next build --webpack` and `next.config.mjs` on purpose: Hostinger's build server has an older glibc that cannot load the native compiler, and Turbopack and a TypeScript config both need it.
 
 ## Payments
 Plans are activated by a person, never by a redirect:
