@@ -1,0 +1,32 @@
+export const ROLE_PAGES = {
+  sellers: {
+    name: "Sellers", bg: "var(--pink)", tone: "#4a1bb5",
+    h1: "Your edge on the way to quota",
+    intro: "Write fewer, better sales emails. ReplyCoach gives live feedback on personalisation, clarity and your ask, so more of your sending turns into conversations.",
+    quote: "A prospect posted a new role on Tuesday. My opener mentioned it, the coach cut my pitch in half, and I sent it before lunch.",
+    mission: ["Don't worry, the AI will not replace you", "Nothing can.", "Buyers expect more and inboxes are crowded. Your judgement about people is the advantage; the coach handles the checklist.", "It works on the draft in front of you: what to cut, what to sharpen, and whether the ask is easy to answer."],
+    tabsTitle: "Life with the coach",
+    why: "Less second guessing on every line, and fewer emails that vanish without a trace.",
+    learn: [["Cold emails and follow-ups: the basics", "/blog/cold-email-basics"], ["Frameworks that hold up", "/blog/frameworks-that-hold-up"], ["Personalisation mistakes that cost replies", "/blog/personalisation-mistakes"]],
+  },
+  leaders: {
+    name: "Leaders", bg: "var(--yellow)", tone: "#8a5b00",
+    h1: "See what your team is really sending",
+    intro: "ReplyCoach shows the reasons behind your email results. Reps get coaching while they write, and you get averages and reply rates you can act on.",
+    quote: "I used to review emails a week late. Now the rep sees the problem while writing and our one-to-ones are about strategy.",
+    mission: ["We help your reps stop", "weak sends", "Your time is limited, so the coaching happens as your reps write. You focus on the team, not on proofreading.", "The dashboard ranks who needs help, by score and reply rate, without exposing the text of anyone's emails."],
+    tabsTitle: "Why leaders pick ReplyCoach",
+    why: "Email coaching is usually a blind spot. A shared score gives the team a common language for it.",
+    learn: [["Running a weekly email review", "/blog/weekly-email-review"], ["Using the coach when onboarding reps", "/blog/onboarding-new-reps"], ["Past templates: practical personalisation", "/blog/personalisation-mistakes"]],
+  },
+  anyone: {
+    name: "Anyone", bg: "var(--lavender)", tone: "#3d1d8a",
+    h1: "Say goodbye to email dread",
+    intro: "Recruiter, job seeker, founder or customer success: if your work depends on someone writing back, ReplyCoach helps your message get read and answered.",
+    quote: "I had rewritten the same application note for an hour. The coach gave me three concrete fixes and I was done in five minutes.",
+    mission: ["Let's be honest, no one taught us", "how to email", "Email is hard whoever you are writing to. The coach gives specific suggestions and explains each one.", "Keep using it and the good habits stay with you, even when the tool is closed."],
+    tabsTitle: "What you get",
+    why: "Clear steps replace guesswork, from the subject line to the sign-off.",
+    learn: [["Recruiting notes candidates answer", "/blog/recruiting-emails"], ["Your first job-search email", "/blog/job-search-emails"], ["Subject lines that get opened", "/blog/subject-lines"]],
+  },
+} as const;
