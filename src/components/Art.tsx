@@ -2,7 +2,8 @@
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-[.45em] ${className}`}>
-      <svg width="1.6em" height="1.6em" viewBox="0 0 32 32" aria-hidden><path d="M3 5h26v18H16l-8 7v-7H3z" fill="currentColor"/><path d="M10 14l4.5 4.5L23 10" stroke="var(--green)" strokeWidth="3.6" fill="none"/></svg>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.png" alt="" width={222} height={184} className="h-[2.2em] w-auto rounded-[.45em]" />
       <span className="font-extrabold tracking-[.08em]">REPLYCOACH</span>
     </span>
   );
